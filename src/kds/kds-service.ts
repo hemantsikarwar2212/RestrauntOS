@@ -11,13 +11,13 @@ export class KDSService {
 
   private initSubscriptions(): void {
     this.eventBus.subscribe('order.created', (event) => {
-      const payload = event.payload;
+      const payload = event.payload as any;
       const ticket: KDSTicket = {
         orderId: payload.orderId,
         orderNumber: payload.orderNumber,
         orderType: payload.orderType,
         tableNumber: payload.tableNumber,
-        items: payload.items.map((i: any) => ({
+        items: (payload.items || []).map((i: any) => ({
           menuItemId: i.menuItemId,
           menuItemName: i.menuItemName,
           quantity: i.quantity,
