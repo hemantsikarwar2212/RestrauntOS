@@ -69,21 +69,21 @@ billingSaas/
 - Produces: `EventBus` singleton with `.publish(topic, payload)` and `.subscribe(topic, handler)`.
 - Produces: Domain event types (`OrderCreatedEvent`, `OrderBumpedEvent`, `StockDepletedEvent`, `BatchExpiredEvent`).
 
-- [ ] **Step 1: Write failing test for EventBus**
+- [x] **Step 1: Write failing test for EventBus**
 Create `tests/event-bus.test.ts` testing event registration, payload delivery, and unsubscribe.
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 Run: `npx vitest run tests/event-bus.test.ts`
 Expected: FAIL (module not found).
 
-- [ ] **Step 3: Setup project configs and implement EventBus**
+- [x] **Step 3: Setup project configs and implement EventBus**
 Initialize `package.json` with TypeScript, Vitest, and Zod dependencies. Implement `src/core/event-bus.ts` and `src/core/types.ts`.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 Run: `npx vitest run tests/event-bus.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 `git add package.json tsconfig.json vitest.config.ts src/core/ tests/ && git commit -m "feat(core): scaffold typescript environment and event bus"`
 
 ---
@@ -102,21 +102,21 @@ Expected: PASS.
 - Produces: `InventoryService` (`addIngredient`, `updateStock`, `logWastage`, `getLowStockAlerts`).
 - Produces: `ExpiryEvaluator` (`evaluateBatch`, `getExpiringBatches`, `blockExpiredBatches`).
 
-- [ ] **Step 1: Write failing tests for InventoryService & ExpiryEvaluator**
+- [x] **Step 1: Write failing tests for InventoryService & ExpiryEvaluator**
 Test adding ingredients across categories (Veggies, Fruits, Dairy, Oils, Spices), restocking batches with shelf-life dates, triggering low-stock threshold alerts, and hygiene expiry warnings (Yellow 48h, Red Expired/Blocked).
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 Run: `npx vitest run tests/inventory.test.ts tests/expiry.test.ts`
 Expected: FAIL.
 
-- [ ] **Step 3: Implement InventoryService & ExpiryEvaluator**
+- [x] **Step 3: Implement InventoryService & ExpiryEvaluator**
 Implement category models, batch tracking, stock ledger, and FIFO batch status evaluation.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 Run: `npx vitest run tests/inventory.test.ts tests/expiry.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 `git add src/inventory/ tests/inventory.test.ts tests/expiry.test.ts && git commit -m "feat(inventory): implement inventory ledger and perishable hygiene engine"`
 
 ---
@@ -133,21 +133,21 @@ Expected: PASS.
 - Produces: `IBOMCalculationStrategy` interface (contract for user-provided formula).
 - Produces: `BOMService` (`linkDishRecipe`, `deductForOrder`, `calculateTheoreticalFoodCost`).
 
-- [ ] **Step 1: Write failing test for BOMService**
+- [x] **Step 1: Write failing test for BOMService**
 Test linking a dish (e.g. *Paneer Butter Masala*) to raw ingredients (Paneer, Tomato Puree, Butter, Oil, Spices). Test auto-deduction when 2 orders are punched, including yield loss factor and custom formula pluggability.
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 Run: `npx vitest run tests/bom.test.ts`
 Expected: FAIL.
 
-- [ ] **Step 3: Implement StandardBOMStrategy and BOMService**
+- [x] **Step 3: Implement StandardBOMStrategy and BOMService**
 Implement formula calculation, atomic stock decrements, and low-stock event emission.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 Run: `npx vitest run tests/bom.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 `git add src/inventory/bom* tests/bom.test.ts && git commit -m "feat(bom): implement pluggable recipe bill of materials deduction engine"`
 
 ---
@@ -163,21 +163,21 @@ Expected: PASS.
 - Consumes: `EventBus` (`order.created` event).
 - Produces: `KDSService` (`getActiveTickets`, `bumpItemStatus`, `bumpTicketStatus`, `toggleItem86`, `getUrgencyStatus`).
 
-- [ ] **Step 1: Write failing test for KDSService**
+- [x] **Step 1: Write failing test for KDSService**
 Test incoming order ticket ingestion, color-coded urgency timer states (Green < 10m, Amber 10-20m, Red > 20m), bumping item from "Preparing" to "Ready", and toggling dish availability (Item 86 / Out of Stock).
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 Run: `npx vitest run tests/kds.test.ts`
 Expected: FAIL.
 
-- [ ] **Step 3: Implement KDSService**
+- [x] **Step 3: Implement KDSService**
 Implement active ticket queue, bump bar state transitions, and dish out-of-stock emergency broadcast.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 Run: `npx vitest run tests/kds.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 `git add src/kds/ tests/kds.test.ts && git commit -m "feat(kds): implement chef kitchen display order queue and bump controller"`
 
 ---
@@ -197,21 +197,21 @@ Expected: PASS.
 - Produces: `BillingService` (`getTableState`, `addItemToTable`, `generateInvoice`, `requestBillAtCounter`, `settlePayment`).
 - Produces: `CounterPayment` (`calculateCashChange`, `splitTender`).
 
-- [ ] **Step 1: Write failing test for POS Billing & Dynamic UPI**
+- [x] **Step 1: Write failing test for POS Billing & Dynamic UPI**
 Test 6 dine-in tables state management, takeaway queue, GST tax computation, Dynamic UPI QR string generation with locked invoice amount, Pay-at-Counter transition (locking table cart, alerting cashier), and cash change calculation.
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 Run: `npx vitest run tests/pos.test.ts`
 Expected: FAIL.
 
-- [ ] **Step 3: Implement UPIGenerator, BillingService, and CounterPayment**
+- [x] **Step 3: Implement UPIGenerator, BillingService, and CounterPayment**
 Implement complete cashier business logic, dynamic UPI intent parser, table status cycles, and receipt serialization.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 Run: `npx vitest run tests/pos.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 `git add src/pos/ tests/pos.test.ts && git commit -m "feat(pos): implement billing engine, dynamic upi qr, and counter settlement"`
 
 ---
@@ -225,7 +225,7 @@ Expected: PASS.
 **Interfaces:**
 - Glues all 3 subsystems (Inventory, KDS, POS) together via `EventBus`.
 
-- [ ] **Step 1: Write comprehensive end-to-end integration test**
+- [x] **Step 1: Write comprehensive end-to-end integration test**
 Simulate complete restaurant lifecycle:
 1. Customer scans Table 3 QR and orders 2x *Paneer Butter Masala*.
 2. Order emits `order.created` -> KDS receives ticket with prep timer.
@@ -234,16 +234,16 @@ Simulate complete restaurant lifecycle:
 5. Customer selects "Pay at Counter".
 6. Cashier settles Table 3 with Cash (pays ₹1000, returns change), prints invoice, and Table 3 resets to Vacant.
 
-- [ ] **Step 2: Run integration test**
+- [x] **Step 2: Run integration test**
 Run: `npx vitest run tests/integration.test.ts`
 Expected: PASS.
 
-- [ ] **Step 3: Wire lightweight API server**
+- [x] **Step 3: Wire lightweight API server**
 Implement `src/server.ts` exposing endpoints for POS, KDS, and Inventory.
 
-- [ ] **Step 4: Verify full test suite passes**
+- [x] **Step 4: Verify full test suite passes**
 Run: `npm test`
 Expected: All unit and integration tests PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 `git add src/server.ts tests/integration.test.ts && git commit -m "feat(api): wire end-to-end integration flow and test suite"`
