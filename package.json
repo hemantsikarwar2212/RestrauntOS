@@ -1,19 +1,35 @@
 {
   "name": "restaurant-os-backend",
   "version": "1.0.0",
+  "type": "module",
   "description": "High-performance, decoupled Restaurant OS backend for Inventory, POS, and Chef KDS",
   "main": "dist/server.js",
   "scripts": {
-    "build": "tsc",
+    "dev": "vite",
+    "build:client": "vite build",
+    "build:server": "tsc",
+    "build": "tsc && vite build",
     "test": "vitest run",
     "test:watch": "vitest",
     "start": "tsx src/server.ts"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.75.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.10.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.6.2",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"

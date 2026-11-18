@@ -1,9 +1,8 @@
-import fs from 'fs';
-import path from 'path';
 import { z } from 'zod';
 import { InventoryService } from '../inventory/inventory-service.js';
 import { BOMService } from '../inventory/bom-service.js';
 import { BillingService } from '../pos/billing-service.js';
+import defaultRestaurantData from './restaurant-data.json' with { type: 'json' };
 
 export const RecipeBOMItemSchema = z.object({
   ingredientId: z.string(),
@@ -65,9 +64,7 @@ export class DataLoader {
     if (initialData) {
       this.currentData = RestaurantDataSchema.parse(initialData);
     } else {
-      const defaultPath = path.resolve(__dirname, 'restaurant-data.json');
-      const fileContent = fs.readFileSync(defaultPath, 'utf-8');
-      this.currentData = RestaurantDataSchema.parse(JSON.parse(fileContent));
+      this.currentData = RestaurantDataSchema.parse(defaultRestaurantData);
     }
   }
 
