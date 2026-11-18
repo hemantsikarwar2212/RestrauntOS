@@ -6,16 +6,31 @@ import { StandardBOMStrategy } from './inventory/bom-strategy.js';
 import { KDSService } from './kds/kds-service.js';
 import { BillingService } from './pos/billing-service.js';
 import { ExpiryEvaluator } from './inventory/expiry-evaluator.js';
+import { DataLoader } from './data/data-loader.js';
+import { MenuService } from './menu/menu-service.js';
+import { YourPG } from './payment/your-pg.js';
 
-export function createRestaurantApp() {
+export function createRestaurantApp(customDataLoader?: DataLoader) {
   const eventBus = new EventBus();
+  const dataLoader = customDataLoader || new DataLoader();
+
   const inventoryService = new InventoryService(eventBus);
   const bomService = new BOMService(inventoryService, eventBus, new StandardBOMStrategy());
   const expiryEvaluator = new ExpiryEvaluator(eventBus);
   const kdsService = new KDSService(eventBus);
-  const billingService = new BillingService(eventBus, 6);
+  const billingService = new BillingService(eventBus, dataLoader.getData().restaurant.tableCount || 6);
+  const menuService = new MenuService(dataLoader, kdsService);
 
-  // Wire auto BOM deduction
+  const yourPG = new YourPG(
+    dataLoader.getData().restaurant.payeeVpa,
+    dataLoader.getData().restaurant.payeeName,
+    eventBus
+  );
+
+  // Hydrate services from master data
+  dataLoader.hydrateServices(inventoryService, bomService, billingService);
+
+  // Wire auto BOM deduction on order.created
   eventBus.subscribe('order.created', async (event) => {
     try {
       const payload = event.payload as any;
@@ -33,11 +48,14 @@ export function createRestaurantApp() {
 
   return {
     eventBus,
+    dataLoader,
     inventoryService,
     bomService,
     expiryEvaluator,
     kdsService,
     billingService,
+    menuService,
+    yourPG,
   };
 }
 
@@ -49,6 +67,18 @@ const server = http.createServer((req, res) => {
   if (req.method === 'GET' && req.url === '/health') {
     res.writeHead(200);
     res.end(JSON.stringify({ status: 'ok', service: 'Restaurant OS Backend' }));
+    return;
+  }
+
+  if (req.method === 'GET' && req.url === '/api/menu') {
+    res.writeHead(200);
+    res.end(JSON.stringify(appInstance.menuService.getAllItems()));
+    return;
+  }
+
+  if (req.method === 'GET' && req.url === '/api/menu/categories') {
+    res.writeHead(200);
+    res.end(JSON.stringify(appInstance.menuService.getCategories()));
     return;
   }
 

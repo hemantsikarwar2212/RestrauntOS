@@ -1,0 +1,213 @@
+{
+  "restaurant": {
+    "name": "Cavern Hearth & Grill",
+    "theme": "Cave / Subterranean Luxury",
+    "currency": "INR",
+    "taxRatePercentage": 5.0,
+    "payeeVpa": "cavernhearth@okaxis",
+    "payeeName": "Cavern Hearth Restaurant",
+    "tableCount": 6
+  },
+  "tables": [
+    { "tableNumber": 1, "capacity": 2, "section": "Inner Cavern" },
+    { "tableNumber": 2, "capacity": 4, "section": "Inner Cavern" },
+    { "tableNumber": 3, "capacity": 4, "section": "Hearth Fire Pit" },
+    { "tableNumber": 4, "capacity": 6, "section": "Hearth Fire Pit" },
+    { "tableNumber": 5, "capacity": 4, "section": "Stalactite Alcove" },
+    { "tableNumber": 6, "capacity": 8, "section": "Grand Chasm" }
+  ],
+  "inventory": [
+    {
+      "id": "ing-paneer",
+      "name": "Organic Malai Paneer",
+      "category": "dairy",
+      "unit": "kg",
+      "minThreshold": 2.0,
+      "costPerUnit": 360.0,
+      "isPerishable": true,
+      "defaultShelfLifeDays": 4,
+      "initialStock": 10.0
+    },
+    {
+      "id": "ing-cream",
+      "name": "Fresh Dairy Heavy Cream",
+      "category": "dairy",
+      "unit": "l",
+      "minThreshold": 1.5,
+      "costPerUnit": 220.0,
+      "isPerishable": true,
+      "defaultShelfLifeDays": 5,
+      "initialStock": 8.0
+    },
+    {
+      "id": "ing-butter",
+      "name": "Cultured White Butter",
+      "category": "dairy",
+      "unit": "kg",
+      "minThreshold": 1.0,
+      "costPerUnit": 480.0,
+      "isPerishable": true,
+      "defaultShelfLifeDays": 14,
+      "initialStock": 5.0
+    },
+    {
+      "id": "ing-tomato",
+      "name": "Smoked Roma Tomatoes",
+      "category": "veggies",
+      "unit": "kg",
+      "minThreshold": 5.0,
+      "costPerUnit": 35.0,
+      "isPerishable": true,
+      "defaultShelfLifeDays": 6,
+      "initialStock": 25.0
+    },
+    {
+      "id": "ing-onion",
+      "name": "Red Spring Onions",
+      "category": "veggies",
+      "unit": "kg",
+      "minThreshold": 5.0,
+      "costPerUnit": 30.0,
+      "isPerishable": true,
+      "defaultShelfLifeDays": 10,
+      "initialStock": 30.0
+    },
+    {
+      "id": "ing-potato",
+      "name": "Earthen Baby Potatoes",
+      "category": "veggies",
+      "unit": "kg",
+      "minThreshold": 4.0,
+      "costPerUnit": 25.0,
+      "isPerishable": false,
+      "initialStock": 20.0
+    },
+    {
+      "id": "ing-lime",
+      "name": "Kagzi Fresh Limes",
+      "category": "fruits",
+      "unit": "pcs",
+      "minThreshold": 20,
+      "costPerUnit": 4.0,
+      "isPerishable": true,
+      "defaultShelfLifeDays": 7,
+      "initialStock": 100
+    },
+    {
+      "id": "ing-mustard-oil",
+      "name": "Cold-Pressed Mustard Oil",
+      "category": "cooking_oils",
+      "unit": "l",
+      "minThreshold": 3.0,
+      "costPerUnit": 150.0,
+      "isPerishable": false,
+      "initialStock": 15.0
+    },
+    {
+      "id": "ing-smoked-ghee",
+      "name": "Dhungar Smoked A2 Cow Ghee",
+      "category": "cooking_oils",
+      "unit": "l",
+      "minThreshold": 2.0,
+      "costPerUnit": 750.0,
+      "isPerishable": false,
+      "initialStock": 10.0
+    },
+    {
+      "id": "ing-spices-garam",
+      "name": "Hearth Hand-Ground Garam Masala",
+      "category": "spices",
+      "unit": "kg",
+      "minThreshold": 0.5,
+      "costPerUnit": 600.0,
+      "isPerishable": false,
+      "initialStock": 3.0
+    },
+    {
+      "id": "ing-basmati-rice",
+      "name": "Aged Long-Grain Basmati Rice",
+      "category": "dry_goods",
+      "unit": "kg",
+      "minThreshold": 10.0,
+      "costPerUnit": 95.0,
+      "isPerishable": false,
+      "initialStock": 40.0
+    },
+    {
+      "id": "ing-black-urad",
+      "name": "Whole Black Urad Dal",
+      "category": "dry_goods",
+      "unit": "kg",
+      "minThreshold": 5.0,
+      "costPerUnit": 110.0,
+      "isPerishable": false,
+      "initialStock": 25.0
+    }
+  ],
+  "menu": [
+    {
+      "id": "dish-paneer-angara",
+      "name": "Smoked Paneer Angara",
+      "category": "From the Fire Pit",
+      "sellingPrice": 340.0,
+      "isVeg": true,
+      "spiceLevel": "medium_ember",
+      "description": "Clay-oven charred cottage cheese cubes steeped in smoked dhungar ghee and whole rock spices.",
+      "isAvailable": true,
+      "recipeBOM": [
+        { "ingredientId": "ing-paneer", "baseQuantity": 0.16, "yieldLossFactor": 0.0 },
+        { "ingredientId": "ing-tomato", "baseQuantity": 0.12, "yieldLossFactor": 0.05 },
+        { "ingredientId": "ing-butter", "baseQuantity": 0.03, "yieldLossFactor": 0.0 },
+        { "ingredientId": "ing-smoked-ghee", "baseQuantity": 0.015, "yieldLossFactor": 0.0 },
+        { "ingredientId": "ing-spices-garam", "baseQuantity": 0.008, "yieldLossFactor": 0.0 }
+      ]
+    },
+    {
+      "id": "dish-cavern-dal-makhani",
+      "name": "Cavern Slow-Simmered Dal Makhani",
+      "category": "Earth & Roots",
+      "sellingPrice": 290.0,
+      "isVeg": true,
+      "spiceLevel": "mild_glow",
+      "description": "Black urad dal slow-cooked for 18 hours over smoldering charcoals with churned white butter and cream.",
+      "isAvailable": true,
+      "recipeBOM": [
+        { "ingredientId": "ing-black-urad", "baseQuantity": 0.10, "yieldLossFactor": 0.0 },
+        { "ingredientId": "ing-tomato", "baseQuantity": 0.08, "yieldLossFactor": 0.05 },
+        { "ingredientId": "ing-butter", "baseQuantity": 0.04, "yieldLossFactor": 0.0 },
+        { "ingredientId": "ing-cream", "baseQuantity": 0.03, "yieldLossFactor": 0.0 },
+        { "ingredientId": "ing-spices-garam", "baseQuantity": 0.005, "yieldLossFactor": 0.0 }
+      ]
+    },
+    {
+      "id": "dish-obsidian-dum-biryani",
+      "name": "Obsidian Clay-Pot Dum Biryani",
+      "category": "The Feast",
+      "sellingPrice": 380.0,
+      "isVeg": true,
+      "spiceLevel": "charred_volcano",
+      "description": "Aged basmati rice sealed with earthen dough, slow-steamed with seasonal tubers, saffron milk, and fried shallots.",
+      "isAvailable": true,
+      "recipeBOM": [
+        { "ingredientId": "ing-basmati-rice", "baseQuantity": 0.18, "yieldLossFactor": 0.0 },
+        { "ingredientId": "ing-onion", "baseQuantity": 0.08, "yieldLossFactor": 0.08 },
+        { "ingredientId": "ing-potato", "baseQuantity": 0.10, "yieldLossFactor": 0.05 },
+        { "ingredientId": "ing-smoked-ghee", "baseQuantity": 0.02, "yieldLossFactor": 0.0 },
+        { "ingredientId": "ing-spices-garam", "baseQuantity": 0.006, "yieldLossFactor": 0.0 }
+      ]
+    },
+    {
+      "id": "dish-ember-smoked-soda",
+      "name": "Smoked Jeera Rock Salt Elixir",
+      "category": "Cavern Elixirs",
+      "sellingPrice": 140.0,
+      "isVeg": true,
+      "spiceLevel": "mild_glow",
+      "description": "Fresh squeezed kagzi lime, roasted cumin smoke, pink Himalayan rock salt, and effervescent sparkling soda.",
+      "isAvailable": true,
+      "recipeBOM": [
+        { "ingredientId": "ing-lime", "baseQuantity": 1.0, "yieldLossFactor": 0.0 }
+      ]
+    }
+  ]
+}
