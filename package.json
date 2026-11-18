@@ -1,0 +1,21 @@
+{
+  "name": "restaurant-os-backend",
+  "version": "1.0.0",
+  "description": "High-performance, decoupled Restaurant OS backend for Inventory, POS, and Chef KDS",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
